@@ -59,6 +59,26 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="theme-toggle" id="themeBtn" onclick="toggleTheme()" style="background: #333; color: white; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; margin-left: 1rem;">Light Mode</div>
+            <style>
+                /* Light mode styles */
+                body:not(.dark-mode) {
+                    background: #ffffff !important;
+                    color: #000000 !important;
+                }
+                body:not(.dark-mode) .hero-section {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+                }
+                body:not(.dark-mode) section {
+                    background: #ffffff !important;
+                    color: #000000 !important;
+                }
+                body:not(.dark-mode) nav {
+                    background: rgba(255, 255, 255, 0.95) !important;
+                }
+                body:not(.dark-mode) nav a {
+                    color: #000000 !important;
+                }
+            </style>
             <script>
                 function toggleTheme() {
                     const btn = document.getElementById('themeBtn');
