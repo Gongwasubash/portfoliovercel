@@ -12,10 +12,11 @@ SECRET_KEY = config('SECRET_KEY', default='your_secret_key_here')
 DEBUG = config('DEBUG', default=False, cast=bool)
 
 # Allowed Hosts
-ALLOWED_HOSTS = ['*', '.vercel.app', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['*']
 
 # CSRF Trusted Origins
 CSRF_TRUSTED_ORIGINS = [
+    "https://*.vercel.app",
     "https://*.onrender.com",
     "http://127.0.0.1:8000",
     "http://localhost:8000",
@@ -93,8 +94,6 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [
     BASE_DIR / "static",
-    BASE_DIR.parent / "static",
-    BASE_DIR.parent / "pictures",
 ]
 
 # Use WhiteNoise for static files
