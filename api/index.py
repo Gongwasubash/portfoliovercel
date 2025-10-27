@@ -11,19 +11,13 @@ from django.core.wsgi import get_wsgi_application
 # Initialize Django
 application = get_wsgi_application()
 
-# Create admin user on first request
-def create_admin_if_needed():
-    try:
-        from django.contrib.auth import get_user_model
-        User = get_user_model()
-        if not User.objects.filter(is_superuser=True).exists():
-            User.objects.create_superuser('admin', 'admin@portfolio.com', 'admin123')
-            print("Admin created")
-    except:
-        pass
-
-# Call admin creation
-create_admin_if_needed()
+# Simple admin creation
+try:
+    from django.contrib.auth.models import User
+    if not User.objects.filter(username='admin').exists():
+        User.objects.create_superuser('admin', 'admin@example.com', 'admin123')
+except:
+    pass
 
 # Vercel handler
 app = application
