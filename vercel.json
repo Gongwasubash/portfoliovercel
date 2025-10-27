@@ -4,9 +4,25 @@
     {
       "src": "api/index.py",
       "use": "@vercel/python"
+    },
+    {
+      "src": "portfolio_backend/static/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "portfolio_backend/media/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/portfolio_backend/static/$1"
+    },
+    {
+      "src": "/media/(.*)",
+      "dest": "/portfolio_backend/media/$1"
+    },
     {
       "src": "/(.*)",
       "dest": "api/index.py"
