@@ -7,13 +7,13 @@
 
 html {
     scroll-behavior: smooth;
-    background: #000000 !important;
+    background: #0d0c0c !important;
 }
 
 html, body {
     width: 100%;
     overflow-x: hidden;
-    background: #000000 !important;
+    background: #0d0c0c !important;
 }
 
 body {
@@ -23,7 +23,7 @@ body {
     margin: 0;
     padding: 0;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    background: #000000 !important;
+    background: #0d0c0c !important;
 }
 
 header {
@@ -84,14 +84,14 @@ nav a:hover:not(:has(img)) {
 
 main {
     margin-top: 70px;
-    background: #000000 !important;
+    background: #0d0c0c !important;
 }
 
 section {
     padding: 4rem 2rem;
     max-width: 1400px;
     margin: 0 auto;
-    background: #000000 !important;
+    background: #0d0c0c !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -174,19 +174,19 @@ h2::after {
 }
 
 #about {
-    background: #111111 !important;
+    background: #0d0c0c !important;
     position: relative;
     overflow: hidden;
 }
 
 #projects {
-    background: #1a1a1a !important;
+    background: #0d0c0c !important;
     position: relative;
     overflow: hidden;
 }
 
 #contact {
-    background: #111111 !important;
+    background: #0d0c0c !important;
     color: #e2e8f0 !important;
     text-align: center;
     position: relative;
@@ -194,7 +194,7 @@ h2::after {
 }
 
 footer {
-    background: #000000 !important;
+    background: #0d0c0c !important;
     color: white !important;
     text-align: center;
     padding: 2rem;
@@ -218,7 +218,7 @@ footer {
 
 /* Hero Section */
 .hero-section {
-    background: #000 !important;
+    background: #0d0c0c !important;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -251,8 +251,8 @@ footer {
 }
 
 .hero-profile-image {
-    width: 400px;
-    height: 500px;
+    width: 500px;
+    height: 600px;
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
@@ -285,7 +285,7 @@ footer {
 }
 
 .hero-title-main {
-    font-size: clamp(4rem, 15vw, 12rem);
+    font-size: clamp(3rem, 10vw, 8rem);
     font-weight: 900;
     line-height: 0.9;
     margin: 2rem 0;
@@ -497,20 +497,6 @@ input, textarea {
     align-items: center;
 }
 
-.hero-profile-image {
-    width: 400px;
-    height: 500px;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-}
-
-.hero-profile-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
 @media (max-width: 768px) {
     .hero-container {
         flex-direction: column;
@@ -523,14 +509,94 @@ input, textarea {
     }
     
     .hero-profile-image {
-        width: 300px;
-        height: 400px;
+        width: 350px !important;
+        height: 450px !important;
     }
 }
 
 @media (max-width: 480px) {
     .hero-profile-image {
-        width: 250px;
-        height: 350px;
+        width: 280px !important;
+        height: 380px !important;
+    }
+}
+.hero-greeting {
+    color: #ffd700 !important;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+}
+
+.hero-name {
+    color: white !important;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.hero-role {
+    color: #ffd700 !important;
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.hero-location {
+    color: white !important;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+}
+
+.hero-hire-btn {
+    background: #ffd700 !important;
+    color: #000 !important;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hero-hire-btn:hover {
+    background: #ffed4e !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+    .hero-name {
+        font-size: clamp(2rem, 6vw, 3rem);
+    }
+    
+    .hero-role {
+        font-size: 1.4rem;
+    }
+    
+    .hero-location {
+        font-size: 1rem;
+    }
+}
+#about {
+    background: #0d0c0c !important;
+}
+
+#projects {
+    background: #0d0c0c !important;
+}
+#contact {
+    background: #0d0c0c !important;
+}
+@media (max-width: 768px) {
+    #about > div {
+        flex-direction: column !important;
+    }
+    
+    #about img {
+        width: 100% !important;
+        max-width: 400px !important;
     }
 }

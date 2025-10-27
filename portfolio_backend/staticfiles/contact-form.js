@@ -20,10 +20,10 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     .then(response => response.json())
     .then(data => {
         if (data.status === 'success') {
-            alert('Message sent successfully!');
+            alert('✅ Message sent successfully! Check your email for confirmation.');
             this.reset();
         } else {
-            alert('Error sending message. Please try again.');
+            alert('❌ Error sending message: ' + (data.message || 'Please try again.'));
         }
     })
     .catch(error => {

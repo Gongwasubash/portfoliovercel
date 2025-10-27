@@ -20,9 +20,9 @@ function closeOrderModal() {
 // Khalti Configuration
 var config = {
     "publicKey": "test_public_key_dc74e0fd57cb46cd93832aee0a390234",
-    "productIdentity": "1234567890",
-    "productName": currentService,
-    "productUrl": "http://gameofthrones.wikia.com/wiki/Dragons",
+    "productIdentity": "portfolio_service",
+    "productName": "Design Service",
+    "productUrl": "http://localhost:8000/services.html",
     "paymentPreference": [
         "KHALTI",
         "EBANKING",
@@ -32,12 +32,12 @@ var config = {
     ],
     "eventHandler": {
         onSuccess (payload) {
-            console.log(payload);
-            submitOrderWithPayment(payload.token);
+            console.log('Payment Success:', payload);
+            verifyPayment(payload.token, payload.amount);
         },
         onError (error) {
-            console.log(error);
-            alert('Payment failed. Please try again.');
+            console.log('Payment Error:', error);
+            alert('❌ Payment failed. Please try again.');
         },
         onClose () {
             console.log('Payment widget closed');
@@ -76,6 +76,32 @@ function validateForm() {
     return true;
 }
 
+async function verifyPayment(token, amount) {
+    try {
+        const response = await fetch('/khalti-verify/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                token: token,
+                amount: amount
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            await submitOrder('paid', token);
+        } else {
+            alert('❌ Payment verification failed. Please contact support.');
+        }
+    } catch (error) {
+        console.error('Verification Error:', error);
+        alert('❌ Payment verification failed. Please contact support.');
+    }
+}
+
 async function submitOrderWithPayment(token) {
     await submitOrder('paid', token);
 }
@@ -105,13 +131,13 @@ async function submitOrder(paymentStatus, khaltiToken) {
         
         if (result.status === 'success') {
             if (paymentStatus === 'paid') {
-                alert('Payment successful! Order confirmed. We will contact you soon.');
+                alert('✅ Payment successful! Order confirmed. We will contact you soon.');
             } else {
-                alert('Order submitted successfully! We will contact you soon.');
+                alert('✅ Order submitted successfully! We will contact you soon.');
             }
             closeOrderModal();
         } else {
-            alert('Error submitting order: ' + result.message);
+            alert('❌ Error submitting order: ' + result.message);
         }
     } catch (error) {
         alert('Error submitting order. Please try again.');

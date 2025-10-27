@@ -1,0 +1,373 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Dashboard - Admin</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .admin-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .admin-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .dashboard-container {
+            max-width: 1200px;
+            margin: -2rem auto 2rem;
+            padding: 0 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card.total { .stat-number { color: #667eea; } }
+        .stat-card.paid { .stat-number { color: #28a745; } }
+        .stat-card.pending { .stat-number { color: #ffc107; } }
+        .stat-card.failed { .stat-number { color: #dc3545; } }
+        .stat-card.revenue { .stat-number { color: #17a2b8; } }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            margin: 0 0 1.5rem 0;
+            color: #333;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .method-card {
+            padding: 1.5rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .method-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: capitalize;
+        }
+        
+        .method-count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .payments-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .payments-table th,
+        .payments-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .payments-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-paid { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-failed { background: #f8d7da; color: #721c24; }
+        .status-processing { background: #d1ecf1; color: #0c5460; }
+        
+        .method-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .method-khalti { background: #5C2D91; color: white; }
+        .method-esewa { background: #60BB46; color: white; }
+        .method-stripe { background: #635BFF; color: white; }
+        .method-bank_transfer { background: #28a745; color: white; }
+        .method-none { background: #6c757d; color: white; }
+        
+        .nav-links {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .nav-links a {
+            display: inline-block;
+            margin: 0 1rem;
+            padding: 0.8rem 1.5rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background: #5a6fd8;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 0 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .payments-table {
+                font-size: 0.9rem;
+            }
+            
+            .payments-table th,
+            .payments-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <h1>💳 Payment Dashboard</h1>
+        <p>Comprehensive payment analytics and management</p>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Navigation Links -->
+        <div class="nav-links">
+            <a href="/admin/">Admin Home</a>
+            <a href="/admin/orders/">Orders</a>
+            <a href="/admin/contacts/">Contacts</a>
+            <a href="/">Back to Site</a>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <div class="stat-number">{{ total_orders }}</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+            
+            <div class="stat-card paid">
+                <div class="stat-number">{{ paid_orders }}</div>
+                <div class="stat-label">Paid Orders</div>
+            </div>
+            
+            <div class="stat-card pending">
+                <div class="stat-number">{{ pending_orders }}</div>
+                <div class="stat-label">Pending Orders</div>
+            </div>
+            
+            <div class="stat-card failed">
+                <div class="stat-number">{{ failed_orders }}</div>
+                <div class="stat-label">Failed Orders</div>
+            </div>
+            
+            <div class="stat-card revenue">
+                <div class="stat-number">Rs. {{ total_revenue|floatformat:0 }}</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+
+        <!-- Payment Methods Breakdown -->
+        <div class="section">
+            <h2>📊 Payment Methods</h2>
+            <div class="payment-methods">
+                {% for method in payment_methods %}
+                <div class="method-card">
+                    <div class="method-name">{{ method.payment_method|title }}</div>
+                    <div class="method-count">{{ method.count }}</div>
+                </div>
+                {% empty %}
+                <p>No payment data available.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Recent Payments -->
+        <div class="section">
+            <h2>💰 Recent Payments</h2>
+            {% if recent_payments %}
+            <div style="overflow-x: auto;">
+                <table class="payments-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Transaction ID</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for payment in recent_payments %}
+                        <tr>
+                            <td><strong>{{ payment.order_id }}</strong></td>
+                            <td>
+                                <div>{{ payment.name }}</div>
+                                <small style="color: #6c757d;">{{ payment.email }}</small>
+                            </td>
+                            <td>{{ payment.service_name }}</td>
+                            <td><strong>{{ payment.price }}</strong></td>
+                            <td>
+                                <span class="method-badge method-{{ payment.payment_method }}">
+                                    {{ payment.get_payment_method_display }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="status-badge status-{{ payment.payment_status }}">
+                                    {{ payment.get_payment_status_display }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if payment.transaction_id %}
+                                    <code>{{ payment.transaction_id|truncatechars:15 }}</code>
+                                {% else %}
+                                    <span style="color: #6c757d;">-</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div>{{ payment.paid_at|date:"M d, Y" }}</div>
+                                <small style="color: #6c757d;">{{ payment.paid_at|time:"H:i" }}</small>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 3rem; color: #6c757d;">
+                <h3>No payments yet</h3>
+                <p>Payments will appear here once customers start making payments.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Payment Status Distribution -->
+        <div class="section">
+            <h2>📈 Payment Analytics</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div style="text-align: center; padding: 1rem; border: 2px solid #28a745; border-radius: 10px;">
+                    <div style="font-size: 2rem; color: #28a745; font-weight: 700;">
+                        {% if total_orders > 0 %}
+                            {{ paid_orders|mul:100|div:total_orders|floatformat:1 }}%
+                        {% else %}
+                            0%
+                        {% endif %}
+                    </div>
+                    <div style="color: #6c757d; font-weight: 600;">Success Rate</div>
+                </div>
+                
+                <div style="text-align: center; padding: 1rem; border: 2px solid #17a2b8; border-radius: 10px;">
+                    <div style="font-size: 2rem; color: #17a2b8; font-weight: 700;">
+                        {% if paid_orders > 0 %}
+                            Rs. {{ total_revenue|div:paid_orders|floatformat:0 }}
+                        {% else %}
+                            Rs. 0
+                        {% endif %}
+                    </div>
+                    <div style="color: #6c757d; font-weight: 600;">Avg Order Value</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-refresh every 30 seconds
+        setTimeout(() => {
+            location.reload();
+        }, 30000);
+        
+        // Add some interactivity
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    card.style.transform = 'translateY(-5px)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}Portfolio Admin{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Portfolio Admin</a></h1>
+{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated and user.is_staff %}
+<div id="content-main">
+    <div class="app-list">
+        <div class="module">
+            <table>
+                <caption>
+                    <a href="#" class="section">Portfolio Models</a>
+                </caption>
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:portfolio_contact_changelist' %}">Contacts</a>
+                    </th>
+                    <td><a href="{% url 'admin:portfolio_contact_add' %}" class="addlink">Add</a></td>
+                    <td><a href="{% url 'admin:portfolio_contact_changelist' %}" class="changelink">Change</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:portfolio_order_changelist' %}">Orders</a>
+                    </th>
+                    <td><a href="{% url 'admin:portfolio_order_add' %}" class="addlink">Add</a></td>
+                    <td><a href="{% url 'admin:portfolio_order_changelist' %}" class="changelink">Change</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:portfolio_project_changelist' %}">Projects</a>
+                    </th>
+                    <td><a href="{% url 'admin:portfolio_project_add' %}" class="addlink">Add</a></td>
+                    <td><a href="{% url 'admin:portfolio_project_changelist' %}" class="changelink">Change</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:portfolio_video_changelist' %}">Videos</a>
+                    </th>
+                    <td><a href="{% url 'admin:portfolio_video_add' %}" class="addlink">Add</a></td>
+                    <td><a href="{% url 'admin:portfolio_video_changelist' %}" class="changelink">Change</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:portfolio_socialmediadesign_changelist' %}">Social Media Designs</a>
+                    </th>
+                    <td><a href="{% url 'admin:portfolio_socialmediadesign_add' %}" class="addlink">Add</a></td>
+                    <td><a href="{% url 'admin:portfolio_socialmediadesign_changelist' %}" class="changelink">Change</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:portfolio_printdesign_changelist' %}">Print Designs</a>
+                    </th>
+                    <td><a href="{% url 'admin:portfolio_printdesign_add' %}" class="addlink">Add</a></td>
+                    <td><a href="{% url 'admin:portfolio_printdesign_changelist' %}" class="changelink">Change</a></td>
+                </tr>
+            </table>
+        </div>
+        <div class="module">
+            <table>
+                <caption>
+                    <a href="#" class="section">Authentication and Authorization</a>
+                </caption>
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:auth_user_changelist' %}">Users</a>
+                    </th>
+                    <td><a href="{% url 'admin:auth_user_add' %}" class="addlink">Add</a></td>
+                    <td><a href="{% url 'admin:auth_user_changelist' %}" class="changelink">Change</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:auth_group_changelist' %}">Groups</a>
+                    </th>
+                    <td><a href="{% url 'admin:auth_group_add' %}" class="addlink">Add</a></td>
+                    <td><a href="{% url 'admin:auth_group_changelist' %}" class="changelink">Change</a></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div id="content-main">
+    <div class="module">
+        <h2>Access Denied</h2>
+        <p>You must be logged in as a staff member to access the admin panel.</p>
+        <p><a href="{% url 'admin:login' %}">Login here</a></p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

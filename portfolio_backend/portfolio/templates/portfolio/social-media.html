@@ -32,8 +32,9 @@
         <section style="padding: 8rem 2rem 4rem 2rem; text-align: center;">
             <h2>Social Media Posts</h2>
             <p>Engaging social media designs and promotional content</p>
-            <div class="pinterest-grid" style="margin-top: 2rem;">
+            <div class="pinterest-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; padding: 0 1rem;">
                 {% for design in social_media_designs %}
+                {% if design.image %}
                 <div class="pinterest-item" onclick="openModal('{{ design.image.url }}')">
                     <img src="{{ design.image.url }}" alt="{{ design.title }}">
                     <div class="pinterest-overlay">
@@ -41,6 +42,15 @@
                         <button class="download-btn" onclick="event.stopPropagation(); downloadImage('{{ design.image.url }}', '{{ design.title }}.jpg')">Download</button>
                     </div>
                 </div>
+                {% else %}
+                <div class="pinterest-item" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; min-height: 200px;">
+                    <div style="text-align: center; color: #666;">
+                        <h3>{{ design.title }}</h3>
+                        <p>{{ design.platform }}</p>
+                        <small>No image available</small>
+                    </div>
+                </div>
+                {% endif %}
                 {% empty %}
                 <div class="pinterest-item" onclick="openModal('{% static 'pictures/post/CG.jpg' %}')">
                     <img src="{% static 'pictures/post/CG.jpg' %}" alt="CG Design">
@@ -92,16 +102,98 @@
             </div>
         </div>
         <style>
+            .pinterest-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1.5rem;
+                padding: 0 1rem;
+            }
+            
+            .pinterest-item {
+                position: relative;
+                border-radius: 12px;
+                overflow: hidden;
+                cursor: pointer;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                background: #f8f9fa;
+            }
+            
+            .pinterest-item:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            }
+            
+            .pinterest-item img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+            
+            .pinterest-overlay {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(transparent, rgba(0,0,0,0.8));
+                color: white;
+                padding: 1rem;
+                transform: translateY(100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .pinterest-item:hover .pinterest-overlay {
+                transform: translateY(0);
+            }
+            
+            .download-btn {
+                background: #007bff;
+                color: white;
+                border: none;
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                margin-top: 0.5rem;
+                transition: background 0.3s ease;
+            }
+            
+            .download-btn:hover {
+                background: #0056b3;
+            }
+            
             @media (max-width: 768px) {
+                .pinterest-grid {
+                    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                    gap: 1rem;
+                }
+                
+                nav ul {
+                    display: none;
+                }
+                
+                .theme-switch {
+                    margin-left: 0 !important;
+                }
+                
                 footer > div > div:first-child {
                     grid-template-columns: repeat(2, 1fr) !important;
                     gap: 1.5rem !important;
                 }
             }
+            
             @media (max-width: 480px) {
+                .pinterest-grid {
+                    grid-template-columns: 1fr;
+                    padding: 0 0.5rem;
+                }
+                
+                section {
+                    padding: 6rem 1rem 2rem 1rem !important;
+                }
+                
                 footer {
                     padding: 2rem 1rem 1.5rem !important;
                 }
+                
                 footer > div > div:first-child {
                     grid-template-columns: 1fr !important;
                     gap: 1rem !important;

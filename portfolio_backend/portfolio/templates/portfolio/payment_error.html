@@ -1,0 +1,287 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Error - Portfolio</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .error-container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.6s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .error-icon {
+            width: 80px;
+            height: 80px;
+            background: #dc3545;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: shake 0.8s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .error-icon::before {
+            content: '✕';
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .error-title {
+            color: #333;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .error-message {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        
+        .error-details {
+            background: #f8f9fa;
+            border-left: 4px solid #dc3545;
+            border-radius: 0 10px 10px 0;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .error-details h3 {
+            margin: 0 0 1rem 0;
+            color: #dc3545;
+            font-size: 1.1rem;
+        }
+        
+        .error-details p {
+            margin: 0;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .help-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .help-title {
+            color: #333;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .help-list {
+            text-align: left;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .help-list li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .error-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .error-title {
+                font-size: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon"></div>
+        
+        <h1 class="error-title">Payment Failed</h1>
+        
+        <p class="error-message">
+            We're sorry, but there was an issue processing your payment. Please try again or contact us for assistance.
+        </p>
+        
+        {% if error %}
+        <div class="error-details">
+            <h3>Error Details</h3>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+        
+        <div class="action-buttons">
+            <a href="/services.html" class="btn btn-primary">Try Again</a>
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+        
+        <div class="help-section">
+            <h3 class="help-title">Common Solutions</h3>
+            <ul class="help-list">
+                <li>Check your internet connection and try again</li>
+                <li>Ensure your payment method has sufficient funds</li>
+                <li>Verify your card details are entered correctly</li>
+                <li>Try using a different payment method</li>
+                <li>Clear your browser cache and cookies</li>
+                <li>Disable any ad blockers or browser extensions</li>
+            </ul>
+        </div>
+        
+        <div class="contact-info">
+            <p><strong>Need Help?</strong></p>
+            <p>If the problem persists, please contact us:</p>
+            <p>
+                Email: <a href="mailto:subashgongwanepal@gmail.com">subashgongwanepal@gmail.com</a><br>
+                WhatsApp: <a href="https://wa.me/9779840564096">+977 984-0564096</a><br>
+                Phone: +977 984-0564096
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.8;">
+                We're here to help and will respond within 24 hours.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Add retry functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-focus on try again button
+            const tryAgainBtn = document.querySelector('.btn-primary');
+            if (tryAgainBtn) {
+                tryAgainBtn.focus();
+            }
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    if (tryAgainBtn) {
+                        tryAgainBtn.click();
+                    }
+                } else if (e.key === 'Escape') {
+                    window.location.href = '/';
+                }
+            });
+        });
+        
+        // Track error for analytics (if needed)
+        console.log('Payment Error:', '{{ error|escapejs }}');
+    </script>
+</body>
+</html>

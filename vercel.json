@@ -10,8 +10,11 @@
       }
     },
     {
-      "src": "static/**",
-      "use": "@vercel/static"
+      "src": "portfolio_backend/build_files.sh",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "staticfiles"
+      }
     }
   ],
   "routes": [
@@ -20,11 +23,16 @@
       "dest": "/static/$1"
     },
     {
+      "src": "/media/(.*)",
+      "dest": "/media/$1"
+    },
+    {
       "src": "/(.*)",
       "dest": "portfolio_backend/wsgi.py"
     }
   ],
   "env": {
     "PYTHONPATH": "$PYTHONPATH:./portfolio_backend"
-  }
+  },
+  "outputDirectory": "portfolio_backend/staticfiles"
 }

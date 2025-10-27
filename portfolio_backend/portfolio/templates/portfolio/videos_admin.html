@@ -1,0 +1,43 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static admin_list %}
+
+{% block title %}Videos{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">Home</a>
+&rsaquo; Videos
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="module">
+    <h1>Videos</h1>
+    <div class="results">
+        <table id="result_list">
+            <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Video File</th>
+                    <th scope="col">Thumbnail</th>
+                    <th scope="col">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for video in videos %}
+                <tr class="{% cycle 'row1' 'row2' %}">
+                    <td>{{ video.title }}</td>
+                    <td>{% if video.video_file %}{{ video.video_file.name }}{% else %}No file{% endif %}</td>
+                    <td>{% if video.thumbnail %}{{ video.thumbnail.name }}{% else %}No thumbnail{% endif %}</td>
+                    <td>{{ video.created_at|date:"M d, Y H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No videos yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "admin/index.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div class="app-portfolio module">
+    <table>
+        <caption>
+            <a href="#" class="section" title="Portfolio Management">Portfolio Management</a>
+        </caption>
+        <tr class="model-contact">
+            <th scope="row"><a href="/admin/portfolio/contact/">Contacts</a></th>
+            <td><a href="/admin/portfolio/contact/" class="changelink">View contact submissions</a></td>
+        </tr>
+        <tr class="model-order">
+            <th scope="row"><a href="/admin/portfolio/order/">Orders</a></th>
+            <td><a href="/admin/portfolio/order/" class="changelink">View service orders</a></td>
+        </tr>
+        <tr class="model-project">
+            <th scope="row"><a href="/admin/portfolio/project/">Projects</a></th>
+            <td><a href="/admin/portfolio/project/" class="changelink">Manage projects</a></td>
+        </tr>
+        <tr class="model-social">
+            <th scope="row"><a href="/admin/portfolio/socialmediadesign/">Social Media</a></th>
+            <td><a href="/admin/portfolio/socialmediadesign/" class="changelink">Manage social media designs</a></td>
+        </tr>
+        <tr class="model-print">
+            <th scope="row"><a href="/admin/portfolio/printdesign/">Print Designs</a></th>
+            <td><a href="/admin/portfolio/printdesign/" class="changelink">Manage print designs</a></td>
+        </tr>
+        <tr class="model-video">
+            <th scope="row"><a href="/admin/portfolio/video/">Videos</a></th>
+            <td><a href="/admin/portfolio/video/" class="changelink">Manage videos</a></td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
