@@ -103,10 +103,8 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-# For Vercel deployment
-if 'VERCEL' in os.environ:
-    STATIC_URL = 'https://your-vercel-domain.vercel.app/static/'
-    MEDIA_URL = 'https://your-vercel-domain.vercel.app/media/'
+# For Vercel deployment - remove this after getting your domain
+# STATIC_URL and MEDIA_URL will use relative paths
 
 # Email config
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"

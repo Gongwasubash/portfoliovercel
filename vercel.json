@@ -6,7 +6,7 @@
       "use": "@vercel/python"
     },
     {
-      "src": "portfolio_backend/static/**",
+      "src": "portfolio_backend/staticfiles/**",
       "use": "@vercel/static"
     },
     {
@@ -17,7 +17,7 @@
   "routes": [
     {
       "src": "/static/(.*)",
-      "dest": "/portfolio_backend/static/$1"
+      "dest": "/portfolio_backend/staticfiles/$1"
     },
     {
       "src": "/media/(.*)",
