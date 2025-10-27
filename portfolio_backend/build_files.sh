@@ -3,14 +3,14 @@
 # Install dependencies
 pip3 install -r requirements.txt
 
-# Collect static files
-python3 manage.py collectstatic --noinput
-
 # Run migrations
 python3 manage.py migrate
 
 # Create admin user
-python3 manage.py create_admin
+python3 create_admin.py
+
+# Collect static files
+python3 manage.py collectstatic --noinput
 
 # Populate data
 python3 manage.py populate_from_static
