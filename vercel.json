@@ -3,18 +3,7 @@
   "builds": [
     {
       "src": "portfolio_backend/wsgi.py",
-      "use": "@vercel/python",
-      "config": {
-        "maxLambdaSize": "15mb",
-        "runtime": "python3.9"
-      }
-    },
-    {
-      "src": "portfolio_backend/build_files.sh",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "staticfiles"
-      }
+      "use": "@vercel/python"
     }
   ],
   "routes": [
@@ -30,9 +19,5 @@
       "src": "/(.*)",
       "dest": "portfolio_backend/wsgi.py"
     }
-  ],
-  "env": {
-    "PYTHONPATH": "$PYTHONPATH:./portfolio_backend"
-  },
-  "outputDirectory": "portfolio_backend/staticfiles"
+  ]
 }
