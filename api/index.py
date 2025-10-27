@@ -11,25 +11,35 @@ from django.core.wsgi import get_wsgi_application
 # Initialize Django
 application = get_wsgi_application()
 
-# Create admin user after first request
-def create_admin():
+# Initialize database and create admin
+def init_db():
+    import os
+    import django
+    from django.core.management import call_command
+    from django.contrib.auth.models import User
+    
     try:
-        import django
-        from django.core.management import execute_from_command_line
-        from django.contrib.auth.models import User
+        # Run migrations
+        call_command('migrate', verbosity=0, interactive=False)
         
-        # Ensure migrations are run
-        execute_from_command_line(['manage.py', 'migrate', '--run-syncdb'])
-        
-        # Create admin if doesn't exist
+        # Create admin user if doesn't exist
         if not User.objects.filter(username='admin').exists():
             User.objects.create_superuser('admin', 'admin@example.com', 'admin123')
-            print('Admin created successfully')
+            print('Admin user created')
+            
+        # Populate data
+        try:
+            call_command('populate_from_static', verbosity=0)
+            call_command('populate_videos_from_static', verbosity=0)
+            print('Data populated')
+        except:
+            pass
+            
     except Exception as e:
-        print(f'Admin creation failed: {e}')
+        print(f'Init error: {e}')
 
-# Run admin creation
-create_admin()
+# Initialize on import
+init_db()
 
 # Vercel handler
 app = application
